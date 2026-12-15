@@ -808,6 +808,7 @@ void EvdevComputer::loadBindings()
         b.send.push_back(static_cast<std::uint32_t>(code.toInt()));
       }
     }
+    b.wheel = std::clamp(obj.value("wheel").toInt(), -10, 10);
     if (b.code > 0) {
       m_bindings.push_back(std::move(b));
     }
@@ -870,6 +871,10 @@ bool EvdevComputer::applyBinding(const std::string &name, std::uint32_t code, bo
   };
   if (pressed) {
     std::for_each(it->send.begin(), it->send.end(), emit);
+    if (it->wheel != 0) {
+      // deskflow's sign: positive scrolls up, 120 per click
+      sendEvent(EventTypes::PrimaryComputerWheel, WheelInfo::alloc(0, it->wheel * 120));
+    }
   } else {
     std::for_each(it->send.rbegin(), it->send.rend(), emit);
   }

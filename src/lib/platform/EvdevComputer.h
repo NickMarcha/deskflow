@@ -124,12 +124,14 @@ private:
   void loadBindings();
   void noteLogitechInput(libinput_device *device);
 
-  // one physical input on one device, remapped to other evdev key/button codes
+  // one physical input on one device, remapped to other evdev key/button codes,
+  // and/or to wheel clicks (a volume knob acting as a scroll wheel)
   struct Binding
   {
     std::string device; // exact device name, empty for any device
     std::uint32_t code = 0;
     std::vector<std::uint32_t> send;
+    std::int32_t wheel = 0; // clicks per press, positive scrolls up
   };
 
   IEventQueue *m_events = nullptr;

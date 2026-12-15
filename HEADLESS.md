@@ -65,7 +65,7 @@ The fork used to ship its own web UI for these files. [Bragi](https://github.com
 
 - **Layout and hotkeys** in the server config. Saving sends SIGHUP, so clients stay connected; `status.json` reports whether the reload worked, and a rejected file is put back. Grid positions are kept in `webui-layout.json` (the name is kept for existing setups).
 - **Computers** (names, aliases) in `server.ini`, and **input options** in `env`. The server reads these at startup, so saving restarts it.
-- **Bindings** in `bindings.json`: a key or button sends other key codes instead. The server reads the file again on the next press after it changes. While the file `identify` in the status directory is less than a minute old, the server reports the last key or button pressed, with its device, as `lastInput` in `status.json`.
+- **Bindings** in `bindings.json`: a key or button sends other key codes instead, or wheel clicks (`"wheel": 1` scrolls up one click per press, `-1` down), which turns a keyboard's volume knob into a scroll wheel. The server reads the file again on the next press after it changes. While the file `identify` in the status directory is less than a minute old, the server reports the last key or button pressed, with its device, as `lastInput` in `status.json`.
 
 Every save keeps the previous file in `~/.config/deskflow-headless/backups/`.
 
